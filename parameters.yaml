@@ -1,0 +1,31 @@
+# Settings (hyperparameters) for training the agent.
+#
+# Keeping them in this file makes it possible to try different settings without
+# changing the code. Each group below has its own name, which is given on the
+# command line, for example: python agent.py flappybirdv1 --train
+
+# First version: the original settings.
+flappybirdv0:
+  env_id: flappybird-v0       # environment name, for reference only (not read by agent.py)
+  epsilon_init: 1             # starting chance of a random action (1 = always random)
+  epsilon_min: 0.05           # lowest chance of a random action
+  epsilon_decay: 0.99100000   # epsilon is multiplied by this after each episode
+  replay_memory_size: 100000  # maximum number of stored experiences
+  mini_batch_size: 32         # experiences used in each learning step
+  network_sync_rate: 10       # steps between copying the policy network to the target network
+  alpha: 0.001                # learning rate: how large each update is
+  gamma: 0.99                 # discount factor: how much future rewards matter
+  reward_threshold: 1000      # an episode ends if it reaches this reward
+
+# Improved version: saved under its own name, so the first version is not overwritten.
+flappybirdv1:
+  env_id: flappybird-v0
+  epsilon_init: 1
+  epsilon_min: 0.01           # fewer random actions, because one wrong flap can end the game
+  epsilon_decay: 0.995        # slower decay, so the agent explores for longer
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  network_sync_rate: 500      # less frequent copying keeps the learning target more stable
+  alpha: 0.0003               # smaller updates make learning steadier
+  gamma: 0.99
+  reward_threshold: 1000
